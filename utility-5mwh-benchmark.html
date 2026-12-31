@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>5 MWh 690V BESS Container Benchmark: 5000INTL vs. 400V &amp; 9 MWh Blocks | SolidESS</title>
+  <meta name="description" content="Compare 690V AC vs. 400V AC utility BESS conductor current and I2R losses, plus 5 MWh 20ft ISO rigging and procurement benchmarks for SolidESS-5000INTL.">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-box" aria-hidden="true">SE</span>
+        <span class="brand-name">SolidESS Control Lab</span>
+        <span class="brand-sub">Grid &amp; SCADA Simulation</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Zero-Export Scope</a>
+        <a href="scada-protocol-lab.html">SCADA &amp; Modbus Lab</a>
+        <a href="utility-5mwh-benchmark.html" class="is-active">5 MWh 690V Benchmark</a>
+        <a href="https://www.solidess.com/contact-megsolid/" class="nav-cta">Request FAT Pack</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="subpage-hero">
+      <div class="wrap">
+        <h1>5 MWh 690V Container &amp; Utility Grid Benchmark</h1>
+        <p class="lead">Quantify why 690V AC bus architecture on the 20-foot SolidESS-5000INTL cuts conductor current by 42% and simplifies heavy-lift logistics compared to oversized utility blocks.</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a class="btn-primary" href="https://www.solidess.com/product/megsolid-containerized-energy-storage-system-5000intl/">Inspect SolidESS-5000INTL Specs</a>
+          <a href="https://www.solidess.com/port-of-rotterdam-shore-power-10mwh-bess-case/">View Rotterdam 10 MWh Case</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-elevated">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Interactive 400V vs. 690V Utility Feeder Current Comparator</h2>
+            <p class="sec-desc">Enter your plant dispatch power and feeder distance to compare continuous AC current and relative copper I2R heat loss between 400V and 690V three-phase BESS buses (at PF 0.95).</p>
+          </div>
+          <a href="https://www.solidess.com/catl-tener-625mwh-vs-5mwh-bess-5000intl/">5 MWh vs. 6.25 MWh Container Study</a>
+        </div>
+
+        <div class="scope-panel">
+          <div class="scope-controls" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="field">
+              <label for="u-power">Utility BESS Active Dispatch Power (kW)</label>
+              <input id="u-power" type="number" value="2700" min="500" max="15000" step="100">
+            </div>
+            <div class="field">
+              <label for="u-len">Feeder Run to MV Step-Up Transformer (m)</label>
+              <input id="u-len" type="number" value="50" min="10" max="300" step="5">
+            </div>
+          </div>
+
+          <div class="scope-kpis">
+            <div class="skpi">
+              <div class="skpi-l">400V AC Bus Current</div>
+              <div class="skpi-v is-warn" id="u-i400">4,102 A</div>
+            </div>
+            <div class="skpi">
+              <div class="skpi-l">690V AC Bus Current</div>
+              <div class="skpi-v is-ok" id="u-i690">2,378 A</div>
+            </div>
+            <div class="skpi">
+              <div class="skpi-l">Line Current Reduction</div>
+              <div class="skpi-v is-ok" id="u-cut">-42.0%</div>
+            </div>
+            <div class="skpi">
+              <div class="skpi-l">Equal-Cable Heat Loss</div>
+              <div class="skpi-v is-ok" id="u-loss">-66.4% I2R</div>
+            </div>
+          </div>
+          <p id="u-note" style="margin:18px 0 0;color:var(--muted);font-size:14.5px;"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap two-col">
+        <div>
+          <h3>Utility &amp; Competitor Comparison Guides (EN)</h3>
+          <ul class="doc-list">
+            <li>
+              <a href="https://www.solidess.com/catl-tener-625mwh-vs-5mwh-bess-5000intl/">CATL TENER 6.25 MWh vs. 5 MWh BESS (5000INTL)</a>
+              <span class="doc-meta">Comparing AC integration, axle weight limits, and MOQ access under 10 MWh.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/catl-tener-stack-9mwh-alternative-5000intl/">CATL TENER Stack 9 MWh Alternative: 20ft 5 MWh Logistics</a>
+              <span class="doc-meta">Standardized 43 t ISO lifting vs. split-stack site commissioning complexity.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/byd-mc-cube-powertitan-5mwh-bess-alternative/">BYD MC Cube &amp; PowerTitan 2.0 vs. 2.7 MW 5 MWh Container</a>
+              <span class="doc-meta">Evaluating integrated 690V PCS blocks and factory lead times.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/fluence-gridstack-powin-vs-megsolid-5000intl/">Fluence Gridstack &amp; Powin vs. Direct OEM 5 MWh BESS</a>
+              <span class="doc-meta">Warranty continuity and bankability checks for utility EPC tenders.</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Etudes &amp; Comparatifs Conteneurs 5 MWh (FR)</h3>
+          <ul class="doc-list">
+            <li>
+              <a href="https://www.solidess.com/fr/product/systeme-de-stockage-denergie-conteneurise-megasolid-5000intl/">Fiche Technique SolidESS-5000INTL (2,7 MW / 5 MWh)</a>
+              <span class="doc-meta">Conteneur ISO 20 pieds refroidi par liquide avec PCS 690 V integre.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/fr/etude-de-cas-bess-10-mwh-alimentation-a-quai-port-de-rotterdam/">Port de Rotterdam : Etude de Cas BESS 10 MWh a Quai</a>
+              <span class="doc-meta">Double conteneur 5000INTL et PCS 5,4 MW pour navires a quai.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/fr/alternative-au-byd-mc-cube-powertitan-5-mwh-bess/">Alternative BYD MC Cube &amp; PowerTitan 2.0 (FR)</a>
+              <span class="doc-meta">Comparatif densite energetique, PCS integre et delais usine.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/fr/piles/stockage-denergie-ci/">Gamme Complete Stockage C&amp;I &amp; Utilitaire (FR)</a>
+              <span class="doc-meta">De l’armoire 261 kWh aux centrales conteneurisees 5 MWh+.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">MEG SOLID (HONG KONG) NEW ENERGY CO., LIMITED</p>
+          <p style="margin:0 0 10px;">SolidESS (MegSolid) Grid Interconnection, SCADA &amp; Utility Container Engineering Lab.</p>
+          <p style="margin:0;"><a href="https://www.solidess.com/">https://www.solidess.com/</a> | <a href="https://www.solidess.com/fr/">Site Officiel (FR)</a></p>
+        </div>
+        <div class="footer-col">
+          <h3>Simulation Modules</h3>
+          <ul>
+            <li><a href="index.html">Zero-Export Load-Drop Scope</a></li>
+            <li><a href="scada-protocol-lab.html">Modbus TCP &amp; IEC 61850 Lab</a></li>
+            <li><a href="utility-5mwh-benchmark.html">5 MWh 690V Container Benchmark</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Official Hardware Specs</h3>
+          <ul>
+            <li><a href="https://www.solidess.com/product/megsolid-containerized-energy-storage-system-5000intl/">SolidESS-5000INTL (5.0159 MWh)</a></li>
+            <li><a href="https://www.solidess.com/product/megsolid-solid-liquid-energy-storage/">261 kWh Liquid-Cooled C&amp;I ESS</a></li>
+            <li><a href="https://www.solidess.com/product/megsolid-energy-storage-inverter/">PMA 80 to 125 kW Modular PCS</a></li>
+            <li><a href="https://www.solidess.com/product/megsolid-power-conversion-system/">MEGA 30 to 500 kW Isolated PCS</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Open Engineering Network</h3>
+          <ul>
+            <li><a href="https://solidess.github.io/">Global Sizing Workbench</a></li>
+            <li><a href="https://solidess-bess-roi.pages.dev/">C&amp;I ROI Calculator</a></li>
+            <li><a href="https://solidess-pcs-sizing.netlify.app/">Cable &amp; Breaker Calculator</a></li>
+            <li><a href="https://solidess.readthedocs.io/en/latest/">Read the Docs Manual</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>SolidESS (MegSolid) Grid &amp; SCADA Simulation Lab</span>
+        <span>Engineering Desk: sales@solidess.com | Tuen Mun, Hong Kong</span>
+      </div>
+    </div>
+  </footer>
+  <script src="sim.js"></script>
+</body>
+</html>

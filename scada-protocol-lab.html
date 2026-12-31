@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>BESS SCADA Point List &amp; Modbus TCP / IEC 61850 Signal Lab | SolidESS</title>
+  <meta name="description" content="Interactive Modbus TCP and IEC 61850 BESS SCADA point-list register simulator covering BMS telemetry, PCS active/reactive dispatch, PCC zero-export failover, and fire interlocks.">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-box" aria-hidden="true">SE</span>
+        <span class="brand-name">SolidESS Control Lab</span>
+        <span class="brand-sub">Grid &amp; SCADA Simulation</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Zero-Export Scope</a>
+        <a href="scada-protocol-lab.html" class="is-active">SCADA &amp; Modbus Lab</a>
+        <a href="utility-5mwh-benchmark.html">5 MWh 690V Benchmark</a>
+        <a href="https://www.solidess.com/contact-megsolid/" class="nav-cta">Request FAT Pack</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="subpage-hero">
+      <div class="wrap">
+        <h1>Modbus TCP &amp; IEC 61850 SCADA Signal Lab</h1>
+        <p class="lead">Inspect mandatory BESS register blocks across BMS, PCS, PCC zero-export meters, and hardwired fire-safety interlocks, and inject a live fault state to observe deterministic trip responses.</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a class="btn-primary" href="https://www.solidess.com/bess-scada-point-list-what-your-ems-must-send/">Download Full SCADA Point-List Template (.xlsx)</a>
+          <a href="https://www.solidess.com/bess-factory-acceptance-test-guide/">View FAT Witness Checklist</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-elevated">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Interactive SCADA Register &amp; Fault-State Matrix</h2>
+            <p class="sec-desc">Filter by subsystem or toggle fault injection to verify how SolidESS EMS and hardwired breaker loops isolate thermal or meter-loss events.</p>
+          </div>
+          <button class="btn-outline" type="button" id="scada-fault-toggle">Inject Fault &amp; E-Stop State</button>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Subsystem Filter">
+          <button class="btn-outline is-active" type="button" data-scada-filter="all">All Subsystems</button>
+          <button class="btn-outline" type="button" data-scada-filter="bms">BMS Telemetry</button>
+          <button class="btn-outline" type="button" data-scada-filter="pcs">PCS Dispatch</button>
+          <button class="btn-outline" type="button" data-scada-filter="pcc">PCC Zero-Export</button>
+          <button class="btn-outline" type="button" data-scada-filter="fire">Fire &amp; E-Stop</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Register</th>
+                <th>Protocol</th>
+                <th>Signal Tag</th>
+                <th>Live State</th>
+                <th>Engineering Commissioning Note</th>
+              </tr>
+            </thead>
+            <tbody id="scada-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap two-col">
+        <div>
+          <h3>Controls, Protection &amp; Commissioning Guides (EN)</h3>
+          <ul class="doc-list">
+            <li>
+              <a href="https://www.solidess.com/bess-scada-point-list-what-your-ems-must-send/">BESS SCADA Point List: What Your EMS Must Send</a>
+              <span class="doc-meta">Register mapping, quality flags, alarm severity, and FAT verification.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/how-to-specify-bess-zero-export-control-at-the-pcc/">Specifying Zero-Export Control at the PCC</a>
+              <span class="doc-meta">Meter CT placement, polling intervals, and fail-safe curtailment.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/bess-zero-export-sat-test/">BESS Zero-Export SAT Load-Rejection Test</a>
+              <span class="doc-meta">Witness testing protocol for European and Australian DSOs.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/transformer-integrated-vs-modular-energy-storage-inverter-a-ci-pcs-selection-guide/">Isolated vs. Modular BESS PCS Selection Guide</a>
+              <span class="doc-meta">Comparing PMA four-leg modular racks vs. MEGA isolated cabinets.</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Guides Controle &amp; Mise en Service (FR)</h3>
+          <ul class="doc-list">
+            <li>
+              <a href="https://www.solidess.com/fr/comment-specifier-un-controle-de-zero-injection-au-pcc-pour-un-systeme-de-stockage-denergie-par-batterie-bess/">Controle Zero Injection BESS au PCC (FR)</a>
+              <span class="doc-meta">Boucle de regulation rapide, TC amont et securite perte compteur.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/fr/essai-sat-dexport-nul-dun-bess/">Essai SAT d’Export Nul pour BESS (FR)</a>
+              <span class="doc-meta">Validation sur site sous delestage brusque de charge usine.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/fr/pcs-transformateur-integre-vs-modulaire-guide-bess/">PCS BESS Isole vs. Modulaire : Guide C&amp;I (FR)</a>
+              <span class="doc-meta">Isolation galvanique, rendement et disponibilite N+1.</span>
+            </li>
+            <li>
+              <a href="https://www.solidess.com/fr/contacter-megsolid/">Contacter le Bureau d’Ingenierie SolidESS (FR)</a>
+              <span class="doc-meta">Support schema unifilaire (SLD), Modbus et protocole FAT/SAT.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">MEG SOLID (HONG KONG) NEW ENERGY CO., LIMITED</p>
+          <p style="margin:0 0 10px;">SolidESS (MegSolid) Grid Interconnection, SCADA &amp; Utility Container Engineering Lab.</p>
+          <p style="margin:0;"><a href="https://www.solidess.com/">https://www.solidess.com/</a> | <a href="https://www.solidess.com/fr/">Site Officiel (FR)</a></p>
+        </div>
+        <div class="footer-col">
+          <h3>Simulation Modules</h3>
+          <ul>
+            <li><a href="index.html">Zero-Export Load-Drop Scope</a></li>
+            <li><a href="scada-protocol-lab.html">Modbus TCP &amp; IEC 61850 Lab</a></li>
+            <li><a href="utility-5mwh-benchmark.html">5 MWh 690V Container Benchmark</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Official Hardware Specs</h3>
+          <ul>
+            <li><a href="https://www.solidess.com/product/megsolid-containerized-energy-storage-system-5000intl/">SolidESS-5000INTL (5.0159 MWh)</a></li>
+            <li><a href="https://www.solidess.com/product/megsolid-solid-liquid-energy-storage/">261 kWh Liquid-Cooled C&amp;I ESS</a></li>
+            <li><a href="https://www.solidess.com/product/megsolid-energy-storage-inverter/">PMA 80 to 125 kW Modular PCS</a></li>
+            <li><a href="https://www.solidess.com/product/megsolid-power-conversion-system/">MEGA 30 to 500 kW Isolated PCS</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Open Engineering Network</h3>
+          <ul>
+            <li><a href="https://solidess.github.io/">Global Sizing Workbench</a></li>
+            <li><a href="https://solidess-bess-roi.pages.dev/">C&amp;I ROI Calculator</a></li>
+            <li><a href="https://solidess-pcs-sizing.netlify.app/">Cable &amp; Breaker Calculator</a></li>
+            <li><a href="https://solidess.readthedocs.io/en/latest/">Read the Docs Manual</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>SolidESS (MegSolid) Grid &amp; SCADA Simulation Lab</span>
+        <span>Engineering Desk: sales@solidess.com | Tuen Mun, Hong Kong</span>
+      </div>
+    </div>
+  </footer>
+  <script src="sim.js"></script>
+</body>
+</html>

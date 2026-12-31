@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>SolidESS BESS Grid Control &amp; Zero-Export Simulation Lab (261 kWh to 5 MWh)</title>
+  <meta name="description" content="Interactive BESS zero-export load-drop oscilloscope, 2:1 dimetric exploded 5 MWh 5000INTL container teardown, and Sankey AC energy balance by SolidESS (MegSolid).">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-box" aria-hidden="true">SE</span>
+        <span class="brand-name">SolidESS Control Lab</span>
+        <span class="brand-sub">Grid &amp; SCADA Simulation</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="is-active">Zero-Export Scope</a>
+        <a href="scada-protocol-lab.html">SCADA &amp; Modbus Lab</a>
+        <a href="utility-5mwh-benchmark.html">5 MWh 690V Benchmark</a>
+        <a href="https://www.solidess.com/contact-megsolid/" class="nav-cta">Request FAT Pack</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero-lab" id="hero-lab">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Test Zero-Export Control &amp; 5 MWh Architecture Live.</h1>
+          <p class="lead">Simulate sudden factory load-rejection spikes on a real-time PCC oscilloscope, inspect a 2:1 dimetric teardown of the 5.0159 MWh SolidESS-5000INTL container, and verify delivered AC energy before tender sign-off.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#oscilloscope">Launch Load-Drop Oscilloscope</a>
+            <a href="https://www.solidess.com/bess-zero-export-sat-test/">Read SAT Test Protocol</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="m-val">2.7 MW / 5 MWh</div>
+              <div class="m-lbl">690V AC-integrated 20ft ISO container</div>
+            </div>
+            <div>
+              <div class="m-val">Modbus / 61850</div>
+              <div class="m-lbl">Deterministic PCC &amp; SCADA control</div>
+            </div>
+            <div>
+              <div class="m-val">98.7% Peak PCS</div>
+              <div class="m-lbl">Modular 4-leg &amp; isolated topologies</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="https://www.solidess.com/wp-content/uploads/2026/06/rotterdam-port-5000intl-figure2-style_1.webp" alt="Twin SolidESS-5000INTL 5.0159 MWh 690V liquid-cooled BESS containers deployed at Rotterdam Port" loading="eager" width="1200" height="800">
+          <div class="hero-photo-caption">
+            <span><strong>Rotterdam Shore-Power Site</strong> | Dual SolidESS-5000INTL (5.4 MW / 10.03 MWh)</span>
+            <span class="cap-badge">690V AC, IP55 rated</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Canvas Zero-Export Oscilloscope -->
+    <section class="band-elevated" id="oscilloscope">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Zero-Export 80 kW Load-Drop Oscilloscope</h2>
+            <p class="sec-desc">When a production line trips offline while a 125 kVA BESS discharges 100 kW, PCC meter latency and PCS ramp rate decide whether your site passes DSO Site Acceptance Testing (SAT).</p>
+          </div>
+          <a href="https://www.solidess.com/how-to-specify-bess-zero-export-control-at-the-pcc/">PCC Zero-Export Specification</a>
+        </div>
+
+        <div class="scope-panel">
+          <div class="scope-controls">
+            <div class="field">
+              <label for="s-poll">PCC Meter Poll Interval</label>
+              <select id="s-poll">
+                <option value="50">50 ms (High-Speed TCP / Ethernet)</option>
+                <option value="150" selected>150 ms (Standard Modbus TCP)</option>
+                <option value="300">300 ms (Slow RS485 Bus)</option>
+                <option value="500">500 ms (Legacy Meter | High Risk)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s-ramp">PCS Power Throttle Ramp</label>
+              <select id="s-ramp">
+                <option value="1000">1,000 kW/s (Fast Active Clamp)</option>
+                <option value="500" selected>500 kW/s (Standard C&amp;I PCS)</option>
+                <option value="200">200 kW/s (Conservative Ramp)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s-drop">Sudden Load Rejection Step</label>
+              <select id="s-drop">
+                <option value="80" selected>80 kW Trip (120 to 40 kW)</option>
+                <option value="100">100 kW Main Trip (120 -&gt; 20 kW)</option>
+                <option value="50">50 kW Partial Shed (120 -&gt; 70 kW)</option>
+              </select>
+            </div>
+            <button class="btn-primary" type="button" id="s-trigger">Trigger Load Trip</button>
+          </div>
+
+          <div class="scope-canvas-wrap">
+            <canvas id="zero-export-scope" aria-label="Real-time BESS zero-export load-drop waveform oscilloscope"></canvas>
+          </div>
+
+          <div class="scope-kpis">
+            <div class="skpi">
+              <div class="skpi-l">Peak Transient Export</div>
+              <div class="skpi-v is-warn" id="sk-export">-60 kW</div>
+            </div>
+            <div class="skpi">
+              <div class="skpi-l">Zero-Export Recovery</div>
+              <div class="skpi-v" id="sk-recover">320 ms</div>
+            </div>
+            <div class="skpi">
+              <div class="skpi-l">Total Control Loop Lag</div>
+              <div class="skpi-v" id="sk-latency">185 ms</div>
+            </div>
+            <div class="skpi">
+              <div class="skpi-l">Indicative DSO SAT Check</div>
+              <div class="skpi-v is-ok" id="sk-verdict">PASS (&lt;= 0.6s SAT)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2:1 Dimetric Exploded Axonometric Teardown of 5000INTL -->
+    <section class="band" id="exploded-5mwh">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>5.0159 MWh SolidESS-5000INTL Exploded Teardown</h2>
+            <p class="sec-desc">Exact 2:1 dimetric axonometric projection of the 20ft ISO High-Cube utility block showing 690V AC integrated PCS bays, 12P416S liquid-cooled clusters, chiller loop, and IP55 roof venting.</p>
+          </div>
+          <a href="https://www.solidess.com/product/megsolid-containerized-energy-storage-system-5000intl/">5000INTL Full Datasheet</a>
+        </div>
+
+        <div class="svg-panel">
+          <div class="panel-bar">
+            <span class="panel-meta">2:1 dimetric projection, 6,058 x 2,438 x 2,896 mm, focal 12P416S 5.0159 MWh racks</span>
+            <div class="panel-btns">
+              <button class="btn-outline is-active" type="button" data-explode-target="exploded-5000" data-explode-mode="exploded">Exploded View</button>
+              <button class="btn-outline" type="button" data-explode-target="exploded-5000" data-explode-mode="assembled">Assembled ISO Box</button>
+            </div>
+          </div>
+          <svg id="exploded-5000" class="exploded-svg" viewBox="0 0 920 564" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <g data-exploded data-origin="240 388">
+    <g class="explode-traces">
+      <line data-role="trace" x1="116.0" y1="450.0" x2="116.0" y2="154.0" stroke="rgba(155,165,180,0.32)" stroke-width="0.9" stroke-dasharray="4,3" />
+      <line data-role="trace" x1="448.0" y1="492.0" x2="448.0" y2="196.0" stroke="rgba(155,165,180,0.32)" stroke-width="0.9" stroke-dasharray="4,3" />
+    </g>
+    <g class="explode-part" data-part="skid" data-name="20ft ISO Structural Skid" data-z="0" data-closed-z="0" style="--collapse-y:0px;">
+      <polygon points="116.0,430.0 324.0,534.0 324.0,554.0 116.0,450.0" fill="#1C222B" />
+      <polygon points="324.0,534.0 448.0,472.0 448.0,492.0 324.0,554.0" fill="#161B22" />
+      <polygon points="240.0,368.0 448.0,472.0 324.0,534.0 116.0,430.0" fill="#242B35" />
+      <path d="M116.0,430.0 L324.0,534.0 L448.0,472.0 M324.0,534.0 L324.0,554.0" fill="none" stroke="rgba(242,244,247,0.36)" stroke-width="0.9" />
+      <path data-role="silhouette" d="M240.0,368.0 L448.0,472.0 L448.0,492.0 L324.0,554.0 L116.0,450.0 L116.0,430.0 Z" fill="none" stroke="#F2F4F7" stroke-width="1.35" stroke-linejoin="round" />
+      <g class="explode-label" data-role="label">
+        <circle cx="452.0" cy="482.0" r="2.4" fill="#F2F4F7" />
+        <line data-role="leader" x1="456.0" y1="482.0" x2="520" y2="482.0" stroke="rgba(155,165,180,0.48)" stroke-width="0.9" />
+        <text data-role="name" x="534" y="480.0" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="15" font-weight="600">20ft ISO Structural Skid</text>
+        <text x="534" y="496.0" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="11">6,058 x 2,438 mm | 43.0 t Gross</text>
+      </g>
+    </g>
+    <g class="explode-part" data-part="thermal" data-name="Dual-Loop Liquid Chiller" data-z="68" data-closed-z="20" style="--collapse-y:48px;">
+      <polygon points="116.0,364.0 324.0,468.0 324.0,486.0 116.0,382.0" fill="#1C222B" />
+      <polygon points="324.0,468.0 448.0,406.0 448.0,424.0 324.0,486.0" fill="#161B22" />
+      <polygon points="240.0,302.0 448.0,406.0 324.0,468.0 116.0,364.0" fill="#242B35" />
+      <path d="M240.0,316.0 L144.0,364.0 L169.7,376.9 L265.7,328.9 L291.4,341.7 L195.4,389.7 L221.1,402.6 L317.1,354.6 L342.9,367.4 L246.9,415.4 L272.6,428.3 L368.6,380.3 L394.3,393.1 L298.3,441.1 L324.0,454.0 L420.0,406.0" fill="none" stroke="#4EA1F3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M116.0,364.0 L324.0,468.0 L448.0,406.0 M324.0,468.0 L324.0,486.0" fill="none" stroke="rgba(242,244,247,0.36)" stroke-width="0.9" />
+      <path data-role="silhouette" d="M240.0,302.0 L448.0,406.0 L448.0,424.0 L324.0,486.0 L116.0,382.0 L116.0,364.0 Z" fill="none" stroke="#F2F4F7" stroke-width="1.35" stroke-linejoin="round" />
+      <g class="explode-label" data-role="label">
+        <circle cx="452.0" cy="415.0" r="2.4" fill="#F2F4F7" />
+        <line data-role="leader" x1="456.0" y1="415.0" x2="520" y2="415.0" stroke="rgba(155,165,180,0.48)" stroke-width="0.9" />
+        <text data-role="name" x="534" y="413.0" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="15" font-weight="600">Dual-Loop Liquid Chiller</text>
+        <text x="534" y="429.0" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="11">+/-5C Delta | 4,000 m Altitude</text>
+      </g>
+    </g>
+    <g class="explode-part" data-part="racks" data-name="12P416S 314Ah Clusters" data-z="140" data-closed-z="38" style="--collapse-y:102px;">
+      <polygon points="116.0,276.0 324.0,380.0 324.0,414.0 116.0,310.0" fill="#152B44" />
+      <polygon points="324.0,380.0 448.0,318.0 448.0,352.0 324.0,414.0" fill="#112236" />
+      <polygon points="240.0,214.0 448.0,318.0 324.0,380.0 116.0,276.0" fill="#193554" />
+      <polygon points="240.0,226.5 266.3,239.7 219.3,263.2 193.0,250.0" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="188.0,252.5 214.3,265.7 167.3,289.2 141.0,276.0" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="271.3,242.2 297.7,255.3 250.7,278.8 224.3,265.7" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="219.3,268.2 245.7,281.3 198.7,304.8 172.3,291.7" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="302.7,257.8 329.0,271.0 282.0,294.5 255.7,281.3" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="250.7,283.8 277.0,297.0 230.0,320.5 203.7,307.3" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="334.0,273.5 360.3,286.7 313.3,310.2 287.0,297.0" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="282.0,299.5 308.3,312.7 261.3,336.2 235.0,323.0" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="365.3,289.2 391.7,302.3 344.7,325.8 318.3,312.7" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="313.3,315.2 339.7,328.3 292.7,351.8 266.3,338.7" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="396.7,304.8 423.0,318.0 376.0,341.5 349.7,328.3" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <polygon points="344.7,330.8 371.0,344.0 324.0,367.5 297.7,354.3" fill="#0E2034" stroke="#4EA1F3" stroke-width="0.7" />
+      <path d="M116.0,276.0 L324.0,380.0 L448.0,318.0 M324.0,380.0 L324.0,414.0" fill="none" stroke="rgba(242,244,247,0.36)" stroke-width="0.9" />
+      <path data-role="silhouette" d="M240.0,214.0 L448.0,318.0 L448.0,352.0 L324.0,414.0 L116.0,310.0 L116.0,276.0 Z" fill="none" stroke="#4EA1F3" stroke-width="1.35" stroke-linejoin="round" />
+      <g class="explode-label" data-role="label">
+        <circle cx="452.0" cy="335.0" r="2.4" fill="#4EA1F3" />
+        <line data-role="leader" x1="456.0" y1="335.0" x2="520" y2="335.0" stroke="#4EA1F3" stroke-width="0.9" />
+        <text data-role="name" x="534" y="333.0" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="15" font-weight="600">12P416S 314Ah Clusters</text>
+        <text x="534" y="349.0" fill="#4EA1F3" font-family="IBM Plex Mono, monospace" font-size="11">5.0159 MWh | 1,331.2V DC Bus</text>
+      </g>
+    </g>
+    <g class="explode-part" data-part="pcs690" data-name="6 x 450 kW Integrated PCS" data-z="224" data-closed-z="72" style="--collapse-y:152px;">
+      <polygon points="116.0,202.0 324.0,306.0 324.0,330.0 116.0,226.0" fill="#1C222B" />
+      <polygon points="324.0,306.0 448.0,244.0 448.0,268.0 324.0,330.0" fill="#161B22" />
+      <polygon points="240.0,140.0 448.0,244.0 324.0,306.0 116.0,202.0" fill="#242B35" />
+      <polygon points="240.0,152.5 297.7,181.3 250.7,204.8 193.0,176.0" fill="#1E2530" stroke="rgba(242,244,247,0.35)" stroke-width="0.7" />
+      <polygon points="188.0,178.5 245.7,207.3 198.7,230.8 141.0,202.0" fill="#1E2530" stroke="rgba(242,244,247,0.35)" stroke-width="0.7" />
+      <polygon points="302.7,183.8 360.3,212.7 313.3,236.2 255.7,207.3" fill="#1E2530" stroke="rgba(242,244,247,0.35)" stroke-width="0.7" />
+      <polygon points="250.7,209.8 308.3,238.7 261.3,262.2 203.7,233.3" fill="#1E2530" stroke="rgba(242,244,247,0.35)" stroke-width="0.7" />
+      <polygon points="365.3,215.2 423.0,244.0 376.0,267.5 318.3,238.7" fill="#1E2530" stroke="rgba(242,244,247,0.35)" stroke-width="0.7" />
+      <polygon points="313.3,241.2 371.0,270.0 324.0,293.5 266.3,264.7" fill="#1E2530" stroke="rgba(242,244,247,0.35)" stroke-width="0.7" />
+      <path d="M116.0,202.0 L324.0,306.0 L448.0,244.0 M324.0,306.0 L324.0,330.0" fill="none" stroke="rgba(242,244,247,0.36)" stroke-width="0.9" />
+      <path data-role="silhouette" d="M240.0,140.0 L448.0,244.0 L448.0,268.0 L324.0,330.0 L116.0,226.0 L116.0,202.0 Z" fill="none" stroke="#F2F4F7" stroke-width="1.35" stroke-linejoin="round" />
+      <g class="explode-label" data-role="label">
+        <circle cx="452.0" cy="256.0" r="2.4" fill="#F2F4F7" />
+        <line data-role="leader" x1="456.0" y1="256.0" x2="520" y2="256.0" stroke="rgba(155,165,180,0.48)" stroke-width="0.9" />
+        <text data-role="name" x="534" y="254.0" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="15" font-weight="600">6 x 450 kW Integrated PCS</text>
+        <text x="534" y="270.0" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="11">2.7 MW | 690V AC | IEC 61850</text>
+      </g>
+    </g>
+    <g class="explode-part" data-part="fire" data-name="IP55 Roof & Vent Panels" data-z="296" data-closed-z="96" style="--collapse-y:200px;">
+      <polygon points="116.0,138.0 324.0,242.0 324.0,258.0 116.0,154.0" fill="#1C222B" />
+      <polygon points="324.0,242.0 448.0,180.0 448.0,196.0 324.0,258.0" fill="#161B22" />
+      <polygon points="240.0,76.0 448.0,180.0 324.0,242.0 116.0,138.0" fill="#242B35" />
+      <polygon points="240.0,90.0 324.0,132.0 228.0,180.0 144.0,138.0" fill="#193554" stroke="#4EA1F3" stroke-width="0.9" stroke-dasharray="3,2" />
+      <polygon points="336.0,138.0 420.0,180.0 324.0,228.0 240.0,186.0" fill="#193554" stroke="#4EA1F3" stroke-width="0.9" stroke-dasharray="3,2" />
+      <path d="M116.0,138.0 L324.0,242.0 L448.0,180.0 M324.0,242.0 L324.0,258.0" fill="none" stroke="rgba(242,244,247,0.36)" stroke-width="0.9" />
+      <path data-role="silhouette" d="M240.0,76.0 L448.0,180.0 L448.0,196.0 L324.0,258.0 L116.0,154.0 L116.0,138.0 Z" fill="none" stroke="#F2F4F7" stroke-width="1.35" stroke-linejoin="round" />
+      <g class="explode-label" data-role="label">
+        <circle cx="452.0" cy="188.0" r="2.4" fill="#F2F4F7" />
+        <line data-role="leader" x1="456.0" y1="188.0" x2="520" y2="188.0" stroke="rgba(155,165,180,0.48)" stroke-width="0.9" />
+        <text data-role="name" x="534" y="186.0" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="15" font-weight="600">IP55 Roof & Vent Panels</text>
+        <text x="534" y="202.0" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="11">NFPA 68/69 + Dual Suppression</text>
+      </g>
+    </g>
+  </g>
+</svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exact 3-Stage Dark Sankey Energy Flow -->
+    <section class="band-elevated" id="energy-sankey">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Where 22.9 kWh Goes: 261.24 kWh AC Energy Sankey</h2>
+            <p class="sec-desc">Proportional flow-quantity energy balance tracing nameplate Beginning-of-Life (BOL) storage through 95% DoD cycling and 96% one-way conversion efficiency to 238.3 kWh of delivered AC power.</p>
+          </div>
+          <a href="https://www.solidess.com/nominal-vs-rated-capacity-bess-guide/">Read Capacity Sizing Formula</a>
+        </div>
+        <div class="svg-panel">
+          <svg class="sankey-svg" viewBox="0 0 980 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="261.24 kWh BESS nominal to delivered AC energy Sankey balance">
+  <text x="234" y="30" text-anchor="middle" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="10.5">01 NAMEPLATE BOL</text>
+  <text x="500" y="30" text-anchor="middle" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="10.5">02 DC CYCLE WINDOW</text>
+  <text x="766" y="30" text-anchor="middle" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="10.5">03 AC GRID OUTPUT</text>
+  <path d="M240.0,310.0 C367.0,310.0 367.0,354.0 494.0,354.0 L494.0,370.0 C367.0,370.0 367.0,326.0 240.0,326.0 Z" fill="rgba(155,165,180,0.20)" />
+  <path d="M506.0,298.0 C633.0,298.0 633.0,326.0 760.0,326.0 L760.0,338.0 C633.0,338.0 633.0,310.0 506.0,310.0 Z" fill="rgba(155,165,180,0.20)" />
+  <path d="M506.0,354.0 C633.0,354.0 633.0,366.0 760.0,366.0 L760.0,382.0 C633.0,382.0 633.0,370.0 506.0,370.0 Z" fill="rgba(155,165,180,0.20)" />
+  <path d="M240.0,66.0 C367.0,66.0 367.0,66.0 494.0,66.0 L494.0,310.0 C367.0,310.0 367.0,310.0 240.0,310.0 Z" fill="rgba(78,161,243,0.34)" />
+  <path d="M506.0,66.0 C633.0,66.0 633.0,66.0 760.0,66.0 L760.0,298.0 C633.0,298.0 633.0,298.0 506.0,298.0 Z" fill="rgba(78,161,243,0.34)" />
+  <rect x="228" y="66" width="12" height="260" fill="#F2F4F7" />
+  <rect x="494" y="66" width="12" height="244" fill="#4EA1F3" />
+  <rect x="494" y="354" width="12" height="16" fill="#F2F4F7" />
+  <rect x="760" y="66" width="12" height="232" fill="#4EA1F3" />
+  <rect x="760" y="326" width="12" height="12" fill="#F2F4F7" />
+  <rect x="760" y="366" width="12" height="16" fill="#F2F4F7" />
+  <text x="214" y="190" text-anchor="end" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="13.5" font-weight="600">Nominal Cabinet BOL</text>
+  <text x="214" y="208" text-anchor="end" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="11">261.24 kWh (1P260S)</text>
+  <text x="500" y="48" text-anchor="middle" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600">Usable DC Window</text>
+  <text x="500" y="61" text-anchor="middle" fill="#4EA1F3" font-family="IBM Plex Mono, monospace" font-size="10.5">248.2 kWh (95% DoD)</text>
+  <text x="500" y="334" text-anchor="middle" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">SOC Reserve</text>
+  <text x="500" y="347" text-anchor="middle" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="10.5">13.0 kWh (5%)</text>
+  <text x="786" y="176" text-anchor="start" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="700">Delivered AC Energy</text>
+  <text x="786" y="194" text-anchor="start" fill="#4EA1F3" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600">238.3 kWh (~1h 54m @ 125 kW)</text>
+  <text x="786" y="330" text-anchor="start" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600">PCS + Cooling Loss</text>
+  <text x="786" y="345" text-anchor="start" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="10.5">9.9 kWh (96% 1-way)</text>
+  <text x="786" y="372" text-anchor="start" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600">Protected SOC Floor</text>
+  <text x="786" y="387" text-anchor="start" fill="#9BA5B4" font-family="IBM Plex Mono, monospace" font-size="10.5">13.0 kWh retained</text>
+  <rect x="64" y="394" width="16" height="8" fill="rgba(78,161,243,0.34)" />
+  <text x="88" y="402" fill="#F2F4F7" font-family="Instrument Sans, sans-serif" font-size="12">Deliverable AC energy path (238.3 kWh BOL at 95% DoD, 96% one-way efficiency)</text>
+  <rect x="592" y="394" width="16" height="8" fill="rgba(155,165,180,0.20)" />
+  <text x="616" y="402" fill="#9BA5B4" font-family="Instrument Sans, sans-serif" font-size="12">SOC floor &amp; conversion losses (22.9 kWh)</text>
+</svg>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">MEG SOLID (HONG KONG) NEW ENERGY CO., LIMITED</p>
+          <p style="margin:0 0 10px;">SolidESS (MegSolid) Grid Interconnection, SCADA &amp; Utility Container Engineering Lab.</p>
+          <p style="margin:0;"><a href="https://www.solidess.com/">https://www.solidess.com/</a> | <a href="https://www.solidess.com/fr/">Site Officiel (FR)</a></p>
+        </div>
+        <div class="footer-col">
+          <h3>Simulation Modules</h3>
+          <ul>
+            <li><a href="index.html">Zero-Export Load-Drop Scope</a></li>
+            <li><a href="scada-protocol-lab.html">Modbus TCP &amp; IEC 61850 Lab</a></li>
+            <li><a href="utility-5mwh-benchmark.html">5 MWh 690V Container Benchmark</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Official Hardware Specs</h3>
+          <ul>
+            <li><a href="https://www.solidess.com/product/megsolid-containerized-energy-storage-system-5000intl/">SolidESS-5000INTL (5.0159 MWh)</a></li>
+            <li><a href="https://www.solidess.com/product/megsolid-solid-liquid-energy-storage/">261 kWh Liquid-Cooled C&amp;I ESS</a></li>
+            <li><a href="https://www.solidess.com/product/megsolid-energy-storage-inverter/">PMA 80 to 125 kW Modular PCS</a></li>
+            <li><a href="https://www.solidess.com/product/megsolid-power-conversion-system/">MEGA 30 to 500 kW Isolated PCS</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Open Engineering Network</h3>
+          <ul>
+            <li><a href="https://solidess.github.io/">Global Sizing Workbench</a></li>
+            <li><a href="https://solidess-bess-roi.pages.dev/">C&amp;I ROI Calculator</a></li>
+            <li><a href="https://solidess-pcs-sizing.netlify.app/">Cable &amp; Breaker Calculator</a></li>
+            <li><a href="https://solidess.readthedocs.io/en/latest/">Read the Docs Manual</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>SolidESS (MegSolid) Grid &amp; SCADA Simulation Lab</span>
+        <span>Engineering Desk: sales@solidess.com | Tuen Mun, Hong Kong</span>
+      </div>
+    </div>
+  </footer>
+  <script src="sim.js"></script>
+</body>
+</html>
